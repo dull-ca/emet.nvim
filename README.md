@@ -19,7 +19,7 @@ operator table, lambdas, `let … in`, `case … of`, `if … then … else`, re
 and field access, lists, function application, type signatures, and type
 expressions including record types `{ r | field : a }`.
 
-Extracted from the [golem](https://codeberg.org/dull/golem) monorepo
+Extracted from the [golem](https://github.com/dull-ca/golem) monorepo
 (`libs/tree-sitter-emet`).
 
 ## Install (LazyVim)
@@ -27,7 +27,7 @@ Extracted from the [golem](https://codeberg.org/dull/golem) monorepo
 Add the plugin — one line — and let nvim-treesitter compile the parser:
 
 ```lua
-{ "https://codeberg.org/dull/emet.nvim" }
+{ "dull-ca/emet.nvim" }
 ```
 
 Then, inside Neovim:
@@ -94,7 +94,7 @@ tree-sitter parse FILE.emet   # inspect a parse tree
 
 ## The TextMate grammar (for the golem docs site)
 
-The [golem](https://codeberg.org/dull/golem) documentation site (Astro +
+The [golem](https://github.com/dull-ca/golem) documentation site (Astro +
 Starlight + Expressive Code / Shiki) highlights Emet code blocks with a
 **TextMate** grammar, not tree-sitter. That grammar is generated from this
 repository's `grammar.js`:
