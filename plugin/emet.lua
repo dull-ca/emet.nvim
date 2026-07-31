@@ -1,5 +1,10 @@
 vim.filetype.add({ extension = { emet = "emet" } })
 
+-- lsp/emet_lsp.lua supplies the config; enabling is all that's left to do.
+if vim.lsp.enable then
+  vim.lsp.enable("emet_lsp")
+end
+
 local install_info = {
   url = "https://github.com/dull-ca/emet.nvim",
   -- `files` is read by the legacy master branch only; the main rewrite
