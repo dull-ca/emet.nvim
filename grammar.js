@@ -15,7 +15,13 @@ module.exports = grammar({
 
   extras: ($) => [/\s/, $.comment],
 
-  externals: ($) => [$._decl_boundary, $._line_boundary],
+  externals: ($) => [
+    $._decl_boundary,
+    $._line_boundary,
+    $._block_open,
+    $._block_close,
+    $._layout_recovery,
+  ],
 
   word: ($) => $.lower_identifier,
 
@@ -24,7 +30,10 @@ module.exports = grammar({
       seq(
         optional($.module_header),
         repeat($.import_declaration),
-        repeat(choice($._decl_boundary, $._declaration)),
+        optional($._decl_boundary),
+        optional(
+          seq($._declaration, repeat(seq($._decl_boundary, $._declaration))),
+        ),
       ),
 
     comment: ($) => token(seq('--', /.*/)),
@@ -197,7 +206,10 @@ module.exports = grammar({
     let_expression: ($) =>
       seq(
         'let',
-        repeat1($.value_declaration),
+        $._block_open,
+        $.value_declaration,
+        repeat(seq($._line_boundary, $.value_declaration)),
+        $._block_close,
         'in',
         field('body', $._expression),
       ),
@@ -218,8 +230,10 @@ module.exports = grammar({
           'case',
           field('value', $._expression),
           'of',
+          $._block_open,
           $.case_arm,
           repeat(seq($._line_boundary, $.case_arm)),
+          $._block_close,
         ),
       ),
 

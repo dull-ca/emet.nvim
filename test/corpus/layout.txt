@@ -1,0 +1,267 @@
+================================================================================
+Let with several bindings
+================================================================================
+
+splitTag path =
+  let
+    lastSlash = lastIndex "/" path
+    colon = lastIndex ":" path
+    hasTag = colon > lastSlash
+  in
+    hasTag
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (variable
+      (lower_identifier))
+    body: (let_expression
+      (value_declaration
+        name: (lower_identifier)
+        body: (application
+          function: (application
+            function: (variable
+              (lower_identifier))
+            argument: (string
+              (string_content)))
+          argument: (variable
+            (lower_identifier))))
+      (value_declaration
+        name: (lower_identifier)
+        body: (application
+          function: (application
+            function: (variable
+              (lower_identifier))
+            argument: (string
+              (string_content)))
+          argument: (variable
+            (lower_identifier))))
+      (value_declaration
+        name: (lower_identifier)
+        body: (binary_expression
+          left: (variable
+            (lower_identifier))
+          operator: (operator)
+          right: (variable
+            (lower_identifier))))
+      body: (variable
+        (lower_identifier)))))
+
+================================================================================
+Let nested inside a let binding
+================================================================================
+
+nested =
+  let
+    outer =
+      let inner = 1
+      in inner
+    other = 2
+  in outer
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (let_expression
+      (value_declaration
+        name: (lower_identifier)
+        body: (let_expression
+          (value_declaration
+            name: (lower_identifier)
+            body: (number))
+          body: (variable
+            (lower_identifier))))
+      (value_declaration
+        name: (lower_identifier)
+        body: (number))
+      body: (variable
+        (lower_identifier)))))
+
+================================================================================
+Case arm body continued on more-indented lines
+================================================================================
+
+staticConfig i =
+  case i of
+    Ingress spec ->
+      String.join "\n"
+        [ "a"
+        , "b"
+        ]
+    Plain -> "c"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (variable
+      (lower_identifier))
+    body: (case_expression
+      value: (variable
+        (lower_identifier))
+      (case_arm
+        pattern: (constructor_pattern
+          constructor: (constructor
+            (upper_identifier))
+          (variable
+            (lower_identifier)))
+        body: (application
+          function: (application
+            function: (qualified_identifier
+              module: (upper_identifier))
+            argument: (string
+              (escape_sequence)))
+          argument: (list_expression
+            (string
+              (string_content))
+            (string
+              (string_content)))))
+      (case_arm
+        pattern: (constructor
+          (upper_identifier))
+        body: (string
+          (string_content))))))
+
+================================================================================
+One dedent closes a let and two case blocks
+================================================================================
+
+deep w =
+  case w of
+    Workload spec ->
+      case spec.ref of
+        Tag t ->
+          let name = t
+          in name
+
+next = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (variable
+      (lower_identifier))
+    body: (case_expression
+      value: (variable
+        (lower_identifier))
+      (case_arm
+        pattern: (constructor_pattern
+          constructor: (constructor
+            (upper_identifier))
+          (variable
+            (lower_identifier)))
+        body: (case_expression
+          value: (field_access
+            (variable
+              (lower_identifier))
+            field: (lower_identifier))
+          (case_arm
+            pattern: (constructor_pattern
+              constructor: (constructor
+                (upper_identifier))
+              (variable
+                (lower_identifier)))
+            body: (let_expression
+              (value_declaration
+                name: (lower_identifier)
+                body: (variable
+                  (lower_identifier)))
+              body: (variable
+                (lower_identifier))))))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+Let closed by in on the same line and on a dedent
+================================================================================
+
+package name =
+  let pkg = name
+  in aptPackage { name = pkg }
+
+inline n = let doubled = n + n in doubled
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (variable
+      (lower_identifier))
+    body: (let_expression
+      (value_declaration
+        name: (lower_identifier)
+        body: (variable
+          (lower_identifier)))
+      body: (application
+        function: (builtin)
+        argument: (record_expression
+          (field_assignment
+            name: (lower_identifier)
+            value: (variable
+              (lower_identifier)))))))
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (variable
+      (lower_identifier))
+    body: (let_expression
+      (value_declaration
+        name: (lower_identifier)
+        body: (binary_expression
+          left: (variable
+            (lower_identifier))
+          operator: (operator)
+          right: (variable
+            (lower_identifier))))
+      body: (variable
+        (lower_identifier)))))
+
+================================================================================
+Comments between let bindings
+================================================================================
+
+withComments r =
+  let
+    -- the first binding
+    first = r.a
+    -- the second binding
+    second = r.b
+  in
+    first ++ second
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (variable
+      (lower_identifier))
+    body: (let_expression
+      (comment)
+      (value_declaration
+        name: (lower_identifier)
+        body: (field_access
+          (variable
+            (lower_identifier))
+          field: (lower_identifier)))
+      (comment)
+      (value_declaration
+        name: (lower_identifier)
+        body: (field_access
+          (variable
+            (lower_identifier))
+          field: (lower_identifier)))
+      body: (binary_expression
+        left: (variable
+          (lower_identifier))
+        operator: (operator)
+        right: (variable
+          (lower_identifier))))))
