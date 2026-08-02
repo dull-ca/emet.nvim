@@ -134,6 +134,7 @@ module.exports = grammar({
         $.case_expression,
         $.lambda,
         $.record_expression,
+        $.record_update,
         $.list_expression,
         $.parenthesized_expression,
         $.string,
@@ -192,6 +193,15 @@ module.exports = grammar({
 
     record_expression: ($) =>
       seq('{', commaSep($.field_assignment), '}'),
+
+    record_update: ($) =>
+      seq(
+        '{',
+        field('base', $._expression),
+        '|',
+        commaSep1($.field_assignment),
+        '}',
+      ),
 
     field_assignment: ($) =>
       seq(field('name', $.lower_identifier), '=', field('value', $._expression)),

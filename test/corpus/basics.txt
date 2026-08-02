@@ -106,3 +106,35 @@ f = \x -> x.name
       body: (field_access
         (variable (lower_identifier))
         field: (lower_identifier)))))
+
+================================================================================
+Record update
+================================================================================
+
+bumped = { base | a = "y" }
+renamed = { spec | name = n, port = 8080 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (record_update
+      base: (variable
+        (lower_identifier))
+      (field_assignment
+        name: (lower_identifier)
+        value: (string
+          (string_content)))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (record_update
+      base: (variable
+        (lower_identifier))
+      (field_assignment
+        name: (lower_identifier)
+        value: (variable
+          (lower_identifier)))
+      (field_assignment
+        name: (lower_identifier)
+        value: (number)))))
