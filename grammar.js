@@ -299,8 +299,13 @@ module.exports = grammar({
         'aptPackage',
         'systemdService',
         'file',
+        'directory',
+        'symlink',
         'lineInFile',
         'scroll',
+        'rollback',
+        'keep',
+        'retry',
       ),
 
     qualified_identifier: ($) =>

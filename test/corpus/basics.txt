@@ -172,3 +172,96 @@ type Image a = Image { registry : String, ref : a }
         (field_type
           name: (lower_identifier)
           type: (type_variable (lower_identifier)))))))
+
+================================================================================
+Filesystem builtins beyond file
+================================================================================
+
+fs =
+  [ directory { path = "/etc/nftables.d", mode = "0755" }
+  , symlink { path = "/etc/current", target = "/etc/v1" }
+  ]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (list_expression
+      (application
+        function: (builtin)
+        argument: (record_expression
+          (field_assignment
+            name: (lower_identifier)
+            value: (string (string_content)))
+          (field_assignment
+            name: (lower_identifier)
+            value: (string (string_content)))))
+      (application
+        function: (builtin)
+        argument: (record_expression
+          (field_assignment
+            name: (lower_identifier)
+            value: (string (string_content)))
+          (field_assignment
+            name: (lower_identifier)
+            value: (string (string_content))))))))
+
+================================================================================
+Policy builtins: bare keep/rollback and braced retry
+================================================================================
+
+web = scroll { name = "web", glyphs = [], policy = keep }
+db = scroll { name = "db", glyphs = [], policy = rollback }
+cache = scroll { name = "cache", glyphs = [], policy = retry { maxAttempts = 3 } }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (application
+      function: (builtin)
+      argument: (record_expression
+        (field_assignment
+          name: (lower_identifier)
+          value: (string (string_content)))
+        (field_assignment
+          name: (lower_identifier)
+          value: (list_expression))
+        (field_assignment
+          name: (lower_identifier)
+          value: (builtin)))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (application
+      function: (builtin)
+      argument: (record_expression
+        (field_assignment
+          name: (lower_identifier)
+          value: (string (string_content)))
+        (field_assignment
+          name: (lower_identifier)
+          value: (list_expression))
+        (field_assignment
+          name: (lower_identifier)
+          value: (builtin)))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (application
+      function: (builtin)
+      argument: (record_expression
+        (field_assignment
+          name: (lower_identifier)
+          value: (string (string_content)))
+        (field_assignment
+          name: (lower_identifier)
+          value: (list_expression))
+        (field_assignment
+          name: (lower_identifier)
+          value: (application
+            function: (builtin)
+            argument: (record_expression
+              (field_assignment
+                name: (lower_identifier)
+                value: (number)))))))))

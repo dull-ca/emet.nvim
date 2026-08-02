@@ -2331,6 +2331,10 @@
     "extra": true
   },
   {
+    "type": "directory",
+    "named": false
+  },
+  {
     "type": "else",
     "named": false
   },
@@ -2367,6 +2371,10 @@
     "named": true
   },
   {
+    "type": "keep",
+    "named": false
+  },
+  {
     "type": "let",
     "named": false
   },
@@ -2395,7 +2403,19 @@
     "named": true
   },
   {
+    "type": "retry",
+    "named": false
+  },
+  {
+    "type": "rollback",
+    "named": false
+  },
+  {
     "type": "scroll",
+    "named": false
+  },
+  {
+    "type": "symlink",
     "named": false
   },
   {
