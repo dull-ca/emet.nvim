@@ -26,20 +26,49 @@
           }
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_decl_boundary"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_declaration"
-              }
-            ]
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_decl_boundary"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_declaration"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_decl_boundary"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "_declaration"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -1156,11 +1185,32 @@
           "value": "let"
         },
         {
-          "type": "REPEAT1",
+          "type": "SYMBOL",
+          "name": "_block_open"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "value_declaration"
+        },
+        {
+          "type": "REPEAT",
           "content": {
-            "type": "SYMBOL",
-            "name": "value_declaration"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_line_boundary"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "value_declaration"
+              }
+            ]
           }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_block_close"
         },
         {
           "type": "STRING",
@@ -1241,6 +1291,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "_block_open"
+          },
+          {
+            "type": "SYMBOL",
             "name": "case_arm"
           },
           {
@@ -1258,6 +1312,10 @@
                 }
               ]
             }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_block_close"
           }
         ]
       }
@@ -1796,6 +1854,18 @@
     {
       "type": "SYMBOL",
       "name": "_line_boundary"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_block_open"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_block_close"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_layout_recovery"
     }
   ],
   "inline": [],
