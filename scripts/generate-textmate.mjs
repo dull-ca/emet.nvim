@@ -26,8 +26,9 @@ function extractBinaryOperators(source) {
 
 const preludeModules = ["List", "Maybe", "String"];
 
-const declarationKeywords = ["let", "in"];
+const declarationKeywords = ["let", "in", "type"];
 const conditionalKeywords = ["if", "then", "else", "case", "of"];
+const moduleKeywords = ["module", "exposing", "import", "as"];
 const structuralOperators = ["->", "=", ":", "|", "\\"];
 
 const builtins = extractBuiltins(grammarSource);
@@ -96,7 +97,7 @@ const grammar = {
       ],
     },
     keyword: {
-      match: `\\b(${alternation([...declarationKeywords, ...conditionalKeywords])})\\b`,
+      match: `\\b(${alternation([...declarationKeywords, ...conditionalKeywords, ...moduleKeywords])})\\b`,
       name: "keyword.control.emet",
     },
     builtin: {

@@ -106,3 +106,69 @@ f = \x -> x.name
       body: (field_access
         (variable (lower_identifier))
         field: (lower_identifier)))))
+
+================================================================================
+Record update
+================================================================================
+
+bumped = { base | a = "y" }
+renamed = { spec | name = n, port = 8080 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (record_update
+      base: (variable
+        (lower_identifier))
+      (field_assignment
+        name: (lower_identifier)
+        value: (string
+          (string_content)))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (record_update
+      base: (variable
+        (lower_identifier))
+      (field_assignment
+        name: (lower_identifier)
+        value: (variable
+          (lower_identifier)))
+      (field_assignment
+        name: (lower_identifier)
+        value: (number)))))
+
+================================================================================
+Type declaration
+================================================================================
+
+type Ref
+  = Tag String
+  | Digest String
+
+type Image a = Image { registry : String, ref : a }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    name: (type_constructor (upper_identifier))
+    (variant
+      name: (constructor (upper_identifier))
+      fields: (type_constructor (upper_identifier)))
+    (variant
+      name: (constructor (upper_identifier))
+      fields: (type_constructor (upper_identifier))))
+  (type_declaration
+    name: (type_constructor (upper_identifier))
+    parameters: (type_variable (lower_identifier))
+    (variant
+      name: (constructor (upper_identifier))
+      fields: (record_type
+        (field_type
+          name: (lower_identifier)
+          type: (type_constructor (upper_identifier)))
+        (field_type
+          name: (lower_identifier)
+          type: (type_variable (lower_identifier)))))))

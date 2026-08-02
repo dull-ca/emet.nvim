@@ -27,6 +27,23 @@
 
 "\\" @keyword.function
 
+[
+  "module"
+  "import"
+  "exposing"
+  "as"
+] @keyword.import
+
+"type" @keyword.type
+
+".." @punctuation.special
+
+(module_name (upper_identifier)) @module
+
+(exposed_value (lower_identifier)) @function
+
+(exposed_type (upper_identifier)) @type
+
 ; Reserved glyph / output constructors
 (builtin) @function.builtin
 

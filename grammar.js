@@ -20,12 +20,59 @@ module.exports = grammar({
   word: ($) => $.lower_identifier,
 
   rules: {
-    source_file: ($) => repeat(choice($._decl_boundary, $._declaration)),
+    source_file: ($) =>
+      seq(
+        optional($.module_header),
+        repeat($.import_declaration),
+        repeat(choice($._decl_boundary, $._declaration)),
+      ),
 
     comment: ($) => token(seq('--', /.*/)),
 
+    module_header: ($) =>
+      seq('module', field('name', $.module_name), $.module_exposing),
+
+    module_exposing: ($) =>
+      seq('exposing', '(', choice('..', commaSep1($._exposed)), ')'),
+
+    import_declaration: ($) =>
+      seq(
+        'import',
+        field('module', $.module_name),
+        optional(seq('as', field('alias', $.module_name))),
+        optional($.import_exposing),
+      ),
+
+    import_exposing: ($) => seq('exposing', '(', commaSep1($._exposed), ')'),
+
+    _exposed: ($) => choice($.exposed_value, $.exposed_type),
+
+    exposed_value: ($) => $.lower_identifier,
+
+    exposed_type: ($) =>
+      seq($.upper_identifier, optional($.exposed_constructors)),
+
+    exposed_constructors: ($) => seq('(', '..', ')'),
+
+    module_name: ($) => $.upper_identifier,
+
     _declaration: ($) =>
-      choice($.type_signature, $.value_declaration),
+      choice($.type_declaration, $.type_signature, $.value_declaration),
+
+    type_declaration: ($) =>
+      seq(
+        'type',
+        field('name', $.type_constructor),
+        field('parameters', repeat($.type_variable)),
+        '=',
+        sepBy('|', $.variant),
+      ),
+
+    variant: ($) =>
+      prec.right(
+        PREC.apply,
+        seq(field('name', $.constructor), field('fields', repeat($._type_atom))),
+      ),
 
     type_signature: ($) =>
       seq(field('name', $.lower_identifier), ':', field('type', $._type)),
@@ -134,6 +181,7 @@ module.exports = grammar({
         $.case_expression,
         $.lambda,
         $.record_expression,
+        $.record_update,
         $.list_expression,
         $.parenthesized_expression,
         $.string,
@@ -192,6 +240,15 @@ module.exports = grammar({
 
     record_expression: ($) =>
       seq('{', commaSep($.field_assignment), '}'),
+
+    record_update: ($) =>
+      seq(
+        '{',
+        field('base', $._expression),
+        '|',
+        commaSep1($.field_assignment),
+        '}',
+      ),
 
     field_assignment: ($) =>
       seq(field('name', $.lower_identifier), '=', field('value', $._expression)),

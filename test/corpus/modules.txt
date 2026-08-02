@@ -1,0 +1,147 @@
+================================================================================
+Module header exposing everything
+================================================================================
+
+module Main exposing (..)
+
+main = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_header
+    name: (module_name (upper_identifier))
+    (module_exposing))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+Module header exposing an explicit list
+================================================================================
+
+module Quadlet exposing (mkUnit, Image, Ref(..))
+
+mkUnit = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_header
+    name: (module_name (upper_identifier))
+    (module_exposing
+      (exposed_value (lower_identifier))
+      (exposed_type (upper_identifier))
+      (exposed_type
+        (upper_identifier)
+        (exposed_constructors))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+Module header after leading comments
+================================================================================
+
+-- The shipped Podman-Quadlet library.
+-- Lowers entirely to the four glyphs.
+module Quadlet exposing
+  ( Ref(..)
+  , image
+  )
+
+image = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (module_header
+    name: (module_name (upper_identifier))
+    (module_exposing
+      (exposed_type
+        (upper_identifier)
+        (exposed_constructors))
+      (exposed_value (lower_identifier))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+No module header
+================================================================================
+
+-- An entry module needs no header.
+main = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+Imports
+================================================================================
+
+import Fleet
+import Nftables as Nft
+import Quadlet exposing (workload)
+import Routing exposing (Route(..), route)
+
+main = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    module: (module_name (upper_identifier)))
+  (import_declaration
+    module: (module_name (upper_identifier))
+    alias: (module_name (upper_identifier)))
+  (import_declaration
+    module: (module_name (upper_identifier))
+    (import_exposing
+      (exposed_value (lower_identifier))))
+  (import_declaration
+    module: (module_name (upper_identifier))
+    (import_exposing
+      (exposed_type
+        (upper_identifier)
+        (exposed_constructors))
+      (exposed_value (lower_identifier))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+Module header followed by imports
+================================================================================
+
+module Lichess exposing (fleet)
+
+import Fleet exposing (endpoint)
+import Quadlet as Q
+
+fleet = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_header
+    name: (module_name (upper_identifier))
+    (module_exposing
+      (exposed_value (lower_identifier))))
+  (import_declaration
+    module: (module_name (upper_identifier))
+    (import_exposing
+      (exposed_value (lower_identifier))))
+  (import_declaration
+    module: (module_name (upper_identifier))
+    alias: (module_name (upper_identifier)))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
