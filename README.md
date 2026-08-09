@@ -12,12 +12,12 @@ This one repository is both:
 
 It covers Emet's Elm-like surface syntax: line comments, string literals with
 escapes and `${…}` interpolation, integer/float numbers, lower/upper
-identifiers, qualified prelude names (`List.map`, `Maybe.withDefault`,
-`String.fromInt`), keywords (`let in if then else case of`), the reserved glyph
-constructors (`aptPackage systemdService file lineInFile scroll`), the full
-operator table, lambdas, `let … in`, `case … of`, `if … then … else`, records
-and field access, lists, function application, type signatures, and type
-expressions including record types `{ r | field : a }`.
+identifiers, dotted module names and qualified names (`List.map`,
+`Limesurvey.Database.Config`), keywords (`let in if then else case of`), the
+reserved glyph constructors (`aptPackage systemdService file lineInFile
+scroll`), the full operator table, lambdas, `let … in`, `case … of`,
+`if … then … else`, records and field access, lists, function application, type
+signatures, and type expressions including record types `{ r | field : a }`.
 
 Extracted from the [golem](https://github.com/dull-ca/golem) monorepo
 (`libs/tree-sitter-emet`).
@@ -59,6 +59,29 @@ synthetic tokens:
 
 Everything else relies on tree-sitter's error recovery, which is sufficient for
 highlighting.
+
+## Qualified names
+
+A dot binds an upper-case segment to whatever sits on its left, in every
+position such a name may appear — module headers, imports, type annotations,
+expressions, and patterns:
+
+```emet
+module Limesurvey.Database exposing (Config(..), config)
+
+import Limesurvey.Survey as Survey
+
+describe : Limesurvey.Survey.Kind -> Str
+describe kind =
+  case kind of
+    Survey.Poll -> Survey.label kind
+    Survey.Quiz -> "quiz"
+```
+
+The segments have to touch. `A.B` is one name and `A . B` is two, which the
+grammar reports as an error — the compiler compares spans and rejects it too.
+A spaced dot before a *lower*-case name stays legal, because that is field
+access: `shapes . area`.
 
 ## String interpolation
 

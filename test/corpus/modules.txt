@@ -118,6 +118,77 @@ main = 1
     body: (number)))
 
 ================================================================================
+Nested module header
+================================================================================
+
+module Limesurvey.Database exposing (Config(..), config)
+
+config = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module_header
+    name: (module_name
+      (upper_identifier)
+      (upper_identifier))
+    (module_exposing
+      (exposed_type
+        (upper_identifier)
+        (exposed_constructors))
+      (exposed_value (lower_identifier))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+Nested module imports
+================================================================================
+
+import Limesurvey.Database
+import Limesurvey.Survey.Config as SurveyConfig
+import Limesurvey.Database exposing (Config(..), config)
+
+main = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    module: (module_name
+      (upper_identifier)
+      (upper_identifier)))
+  (import_declaration
+    module: (module_name
+      (upper_identifier)
+      (upper_identifier)
+      (upper_identifier))
+    alias: (module_name (upper_identifier)))
+  (import_declaration
+    module: (module_name
+      (upper_identifier)
+      (upper_identifier))
+    (import_exposing
+      (exposed_type
+        (upper_identifier)
+        (exposed_constructors))
+      (exposed_value (lower_identifier))))
+  (value_declaration
+    name: (lower_identifier)
+    body: (number)))
+
+================================================================================
+A spaced dot is not a nested module name
+:error
+================================================================================
+
+module Limesurvey . Database exposing (config)
+
+config = 1
+
+--------------------------------------------------------------------------------
+
+================================================================================
 Module header followed by imports
 ================================================================================
 

@@ -313,7 +313,7 @@
     },
     "module_name": {
       "type": "SYMBOL",
-      "name": "upper_identifier"
+      "name": "_dotted_upper_identifier"
     },
     "_declaration": {
       "type": "CHOICE",
@@ -582,7 +582,7 @@
     },
     "type_constructor": {
       "type": "SYMBOL",
-      "name": "upper_identifier"
+      "name": "_dotted_upper_identifier"
     },
     "type_variable": {
       "type": "SYMBOL",
@@ -1688,7 +1688,7 @@
           "name": "module",
           "content": {
             "type": "SYMBOL",
-            "name": "upper_identifier"
+            "name": "_dotted_upper_identifier"
           }
         },
         {
@@ -1713,11 +1713,51 @@
     },
     "constructor": {
       "type": "SYMBOL",
-      "name": "upper_identifier"
+      "name": "_dotted_upper_identifier"
     },
     "variable": {
       "type": "SYMBOL",
       "name": "lower_identifier"
+    },
+    "_dotted_upper_identifier": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "upper_identifier"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "IMMEDIATE_TOKEN",
+                "content": {
+                  "type": "STRING",
+                  "value": "."
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_adjacent_upper_identifier"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_adjacent_upper_identifier": {
+      "type": "ALIAS",
+      "content": {
+        "type": "IMMEDIATE_TOKEN",
+        "content": {
+          "type": "PATTERN",
+          "value": "[A-Z][a-zA-Z0-9_]*"
+        }
+      },
+      "named": true,
+      "value": "upper_identifier"
     },
     "lower_identifier": {
       "type": "PATTERN",
@@ -1864,7 +1904,11 @@
       "name": "comment"
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "_dotted_upper_identifier"
+    ]
+  ],
   "precedences": [],
   "externals": [
     {
