@@ -25,6 +25,13 @@ module.exports = grammar({
 
   word: ($) => $.lower_identifier,
 
+  // NOTE: `Limesurvey.Database.config` and `Limesurvey.Database.Config` are the
+  // same tokens until the segment after the last dot, one token past the single
+  // lookahead an LR parser gets at the dot. GLR keeps "extend the dotted name"
+  // and "stop, and let `qualified_identifier` take this dot" both alive until
+  // the case of that segment settles it.
+  conflicts: ($) => [[$._dotted_upper_identifier]],
+
   rules: {
     source_file: ($) =>
       seq(
@@ -63,7 +70,7 @@ module.exports = grammar({
 
     exposed_constructors: ($) => seq('(', '..', ')'),
 
-    module_name: ($) => $.upper_identifier,
+    module_name: ($) => $._dotted_upper_identifier,
 
     _declaration: ($) =>
       choice($.type_declaration, $.type_signature, $.value_declaration),
@@ -119,7 +126,7 @@ module.exports = grammar({
 
     parenthesized_type: ($) => seq('(', $._type, ')'),
 
-    type_constructor: ($) => $.upper_identifier,
+    type_constructor: ($) => $._dotted_upper_identifier,
     type_variable: ($) => $.lower_identifier,
 
     record_type: ($) =>
@@ -310,13 +317,31 @@ module.exports = grammar({
 
     qualified_identifier: ($) =>
       seq(
-        field('module', $.upper_identifier),
+        field('module', $._dotted_upper_identifier),
         token.immediate('.'),
         field('name', token.immediate(/[a-z][a-zA-Z0-9_]*/)),
       ),
 
-    constructor: ($) => $.upper_identifier,
+    constructor: ($) => $._dotted_upper_identifier,
     variable: ($) => $.lower_identifier,
+
+    // The one spelling behind a nested module name (`Limesurvey.Database`), a
+    // qualified type (golem ADR 0049), and a qualified constructor (ADR 0051).
+    // NOTE: both `token.immediate`s are the adjacency rule the compiler enforces
+    // by comparing spans — `A.B` is one name, `A . B` is two tokens it has no
+    // meaning for. Relaxing either one highlights code the compiler rejects.
+    _dotted_upper_identifier: ($) =>
+      seq(
+        $.upper_identifier,
+        repeat(seq(token.immediate('.'), $._adjacent_upper_identifier)),
+      ),
+
+    // NOTE: the alias makes a segment after a dot indistinguishable from a
+    // plain one in the tree, so `node-types.json` gains no node type and a
+    // query written for `(constructor (upper_identifier))` keeps matching
+    // however many segments the name turned out to have.
+    _adjacent_upper_identifier: ($) =>
+      alias(token.immediate(/[A-Z][a-zA-Z0-9_]*/), $.upper_identifier),
 
     lower_identifier: ($) => /[a-z][a-zA-Z0-9_]*/,
     upper_identifier: ($) => /[A-Z][a-zA-Z0-9_]*/,

@@ -48,8 +48,11 @@
 (builtin) @function.builtin
 
 ; Prelude qualified functions (List.map, Maybe.withDefault, String.fromInt, ...)
+; The `module` field repeats once per segment of a nested qualifier, and a
+; field-constrained pattern matches only the first — dropping the constraint is
+; what colours `Database` in `Limesurvey.Database.config`.
 (qualified_identifier
-  module: (upper_identifier) @type)
+  (upper_identifier) @type)
 ((qualified_identifier
   module: (upper_identifier) @_mod
   name: (_) @function.builtin)

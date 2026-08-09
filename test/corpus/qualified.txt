@@ -1,0 +1,172 @@
+================================================================================
+Qualified type in an annotation
+================================================================================
+
+config : Limesurvey.Database.Config -> Str
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_signature
+    name: (lower_identifier)
+    type: (function_type
+      (type_constructor
+        (upper_identifier)
+        (upper_identifier)
+        (upper_identifier))
+      (type_constructor (upper_identifier)))))
+
+================================================================================
+Qualified type as an application argument
+================================================================================
+
+shapes : List Shapes.Shape -> Str
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_signature
+    name: (lower_identifier)
+    type: (function_type
+      (type_application
+        (type_constructor (upper_identifier))
+        (type_constructor
+          (upper_identifier)
+          (upper_identifier)))
+      (type_constructor (upper_identifier)))))
+
+================================================================================
+Qualified constructor in expression position
+================================================================================
+
+unit = Shapes.Square
+
+circle = Shapes.Circle 1
+
+nested = Limesurvey.Database.Config 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (constructor
+      (upper_identifier)
+      (upper_identifier)))
+  (value_declaration
+    name: (lower_identifier)
+    body: (application
+      function: (constructor
+        (upper_identifier)
+        (upper_identifier))
+      argument: (number)))
+  (value_declaration
+    name: (lower_identifier)
+    body: (application
+      function: (constructor
+        (upper_identifier)
+        (upper_identifier)
+        (upper_identifier))
+      argument: (number))))
+
+================================================================================
+Qualified constructor in pattern position
+================================================================================
+
+describe s =
+  case s of
+    Shapes.Circle r -> r
+    Shapes.Square -> 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (variable (lower_identifier))
+    body: (case_expression
+      value: (variable (lower_identifier))
+      (case_arm
+        pattern: (constructor_pattern
+          constructor: (constructor
+            (upper_identifier)
+            (upper_identifier))
+          (variable (lower_identifier)))
+        body: (variable (lower_identifier)))
+      (case_arm
+        pattern: (constructor
+          (upper_identifier)
+          (upper_identifier))
+        body: (number)))))
+
+================================================================================
+Qualified constructor in a parameter pattern
+================================================================================
+
+area (Shapes.Circle r) = r
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    parameters: (constructor_pattern
+      constructor: (constructor
+        (upper_identifier)
+        (upper_identifier))
+      (variable (lower_identifier)))
+    body: (variable (lower_identifier))))
+
+================================================================================
+Module access through a nested module
+================================================================================
+
+port = Limesurvey.Database.port
+
+name = List.map
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (qualified_identifier
+      module: (upper_identifier)
+      module: (upper_identifier)))
+  (value_declaration
+    name: (lower_identifier)
+    body: (qualified_identifier
+      module: (upper_identifier))))
+
+================================================================================
+A spaced dot is a field access, not a qualified name
+================================================================================
+
+x = Shapes . area
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (value_declaration
+    name: (lower_identifier)
+    body: (field_access
+      (constructor (upper_identifier))
+      field: (lower_identifier))))
+
+================================================================================
+A spaced dot is not a qualified constructor
+:error
+================================================================================
+
+x = Shapes . Circle
+
+--------------------------------------------------------------------------------
+
+================================================================================
+A spaced dot is not a qualified type
+:error
+================================================================================
+
+x : Shapes . Shape
+
+--------------------------------------------------------------------------------
